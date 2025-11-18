@@ -3,18 +3,42 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from "axios"
 import Footer from './common/Footer';
+import { onAuthStateChanged } from "firebase/auth";
+import { auth } from '../config/firebase';
+
 function Blogs() {
 
     const [blogs, setBlogs] = useState([]);
+    const [admin, setAdmin] = useState(false);
 
     useEffect(() => {
         window.scrollTo(0, 0);
+
+
         axios.get("http://localhost:5000/api/blogs").then((res) => {
             console.log(res.data)
             setBlogs(res.data)
         }).catch(() => {
             console.log("Error fetching data")
         })
+
+        auth.onAuthStateChanged(function (user) {
+            if (user) {
+                // User is signed in.
+                //console.log(user.uid);
+                if (user.uid === "b8hVSaDfmtTlF7UpaAvVsFpMhBH2") {
+                    console.log("Admin User Signed In");
+                    setAdmin(true);
+                } else {
+                    console.log("Regular User Signed In");
+                    setAdmin(false);
+                }
+            } else {
+                // No user is signed in.
+                console.log("No user is signed in.");
+            }
+        });
+
     }, [])
 
 
@@ -71,7 +95,7 @@ function Blogs() {
             <h2 className="text-center text-5xl font-bold mb-14">Latest  <span className='text-orange-400'>Blogs</span> 📚</h2>
 
             {/* Blog creation form */}
-            <div className="blog-creation-form mb-8" style={{ width: "80%", margin: "auto" }}>
+            {admin ? <div className="blog-creation-form mb-8" style={{ width: "80%", margin: "auto" }}>
                 <form onSubmit={handleNewBlogSubmit} className="flex flex-col gap-4">
                     <input
                         type="text"
@@ -93,7 +117,7 @@ function Blogs() {
                         Add Blog
                     </button>
                 </form>
-            </div>
+            </div> : " "}
 
             <div className="blogs-container grid grid-cols-1 md:grid-cols-2 gap-6 container mx-auto px-4">
                 {blogs.map((blog) => (
@@ -107,7 +131,7 @@ function Blogs() {
                 ))}
             </div>
 
-            <Footer/>
+            <Footer />
         </div>
     );
 }

@@ -1,5 +1,7 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { createUserWithEmailAndPassword } from 'firebase/auth';
+import { auth } from '../config/firebase';
 
 function Signup() {
     const [email, setEmail] = useState('');
@@ -7,6 +9,15 @@ function Signup() {
     const [confirmPassword, setConfirmPassword] = useState('');
     const [error, setError] = useState('');
     const navigate = useNavigate(); // Hook from React Router for navigation
+
+    useEffect(() => {
+        window.scrollTo(0, 0);
+        auth.onAuthStateChanged(function (user) {
+            if (user) {
+                navigate('/home');
+            }
+        });
+    }, []);
 
     const handleSubmit = (e) => {
         e.preventDefault();
@@ -16,6 +27,12 @@ function Signup() {
             setError('Passwords do not match');
             return;
         }
+
+        createUserWithEmailAndPassword(auth, email, password).then((res) => {
+            console.log('User registered:', res);
+        }).catch(() => {
+            console.log('Error occurred during registration');
+        });
 
         // Simulate user registration process
         console.log('User registered:', { email, password });

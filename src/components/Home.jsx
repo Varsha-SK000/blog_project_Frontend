@@ -22,7 +22,7 @@ function Home() {
             <div className='flex items-center justify-center'>
                 <div className="w-full sm:w-1/2 flex-col justify-center">
                     <h2 className='text-3xl md:text-6xl font-bold pb-2'>Hy! I Am</h2>
-                    <h2 className='text-4xl md:text-7xl font-bold text-orange-400 py-2'>Jacky Thomas</h2>
+                    <h2 className='text-4xl md:text-7xl font-bold text-orange-400 py-2'>Varsha Subramani</h2>
                     <img src={BlogProfileImage} className='w-60 block sm:hidden' alt="Blog Profile Image" />
                     <p className='py-2'>I can create stunning website for your company, Do check my works. I won't disappoint you. Try me for 7 Days before you decide anything.</p>
                     <button className='button-style mt-2'>Hire Me</button>
@@ -53,7 +53,7 @@ function Home() {
                     <div className='mt-4 border-[6px] rounded-lg border-green-500 p-5 border-t-0 w-60 flex-col items-center'>
                         <div className='rounded-full border-2 p-5 font-bold text-white text-center bg-gradient-to-br from-green-200 to-green-600'>6</div>
 
-                        <p className='text-center font-medium'>Months of Experience</p>
+                        <p className='text-center font-medium'>3 Years 3Months of Experience</p>
                     </div>
                 </div>
 
